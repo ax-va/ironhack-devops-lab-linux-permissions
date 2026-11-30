@@ -22,7 +22,13 @@ chmod 640 "$B/config/app.env"                       # file:   root rw-, clippy r
 
 # --- 1. The top of the tree: /srv/clippy itself and deploy-error.log ------------------
 # Goal: only root can change /srv/clippy. The error log belongs to root, group devs, and others cannot read it.
-# TODO
+
+chown root:root "$B"
+chmod 755 "$B"  # Only root can modify directory entries; others can list and traverse the directory.
+
+chown root:devs "$B/deploy-error.log"
+chmod 640 "$B/deploy-error.log"  # Root can read and write, devs can only read, others have no access.
+
 
 # --- 2. app/ (the code) ---------------------------------------------------------------
 # Goal: root owns all of it. Everyone can walk through the folders (so deploy can reach v1).
