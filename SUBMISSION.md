@@ -158,7 +158,7 @@ newly created files automatically belong to a shared group.
 ### Q4. Paste the output of `sudo ./verify.sh` after running your `fix.sh`. It must end with **ALL CHECKS PASSED**.
 
 **Your answer:**
-
+```
 == Secrets ==
 PASS  intern can NOT read config/app.env
 PASS  clippy (the app) CAN read config/app.env
@@ -185,11 +185,11 @@ PASS  no world-writable files or directories
 PASS  no setuid or setgid files
 
 ALL CHECKS PASSED (18/18)
-
+```
 ### Q5. Now run `sudo ./panic.sh` and then `sudo ./verify.sh` again. Paste the output, then explain why `chmod -R 777` is never the fix: name two concrete problems `verify.sh` reported.
 
 **Your answer:**
-
+```
 $ sudo ./panic.sh
 Running the infamous quick fix: chmod -R 777 /srv/clippy
 Done. The deploy works now. What could possibly go wrong?
@@ -220,6 +220,7 @@ FAIL  no world-writable files or directories
 PASS  no setuid or setgid files
 
 11 CHECK(S) FAILED (7 passed)
+```
 
 Running `chmod -R 777` caused 11 out of 18 security checks to fail.
 
