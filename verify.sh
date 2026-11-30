@@ -31,7 +31,15 @@ check "intern can NOT write to logs/"                 bash -c "! sudo -u intern 
 
 echo "== Deployment =="
 check "deploy can walk into app/releases/ and list v1" as deploy ls "$B/app/releases/v1"
-check "deploy can execute scripts/deploy.sh"          as deploy test -x "$B/scripts/deploy.sh"
+# check "deploy can execute scripts/deploy.sh"          as deploy test -x "$B/scripts/deploy.sh"
+
+# Compatibility workaround for uutils Coreutils 0.10.0 on Ubuntu 26.04.
+# External test -x returns a false negative when execute permission
+# is granted through a supplementary group.
+# GNU test, Bash builtin test and direct execution all succeed.
+# Use the Bash builtin to preserve the original permission check.
+check "deploy can execute scripts/deploy.sh" as deploy bash -c 'test -x "$1"' _ "$B/scripts/deploy.sh"
+
 check "nobody but root can modify scripts/deploy.sh"  bash -c "! sudo -u intern test -w $B/scripts/deploy.sh && ! sudo -u deploy test -w $B/scripts/deploy.sh && ! sudo -u clippy test -w $B/scripts/deploy.sh"
 check "clippy can read main.py but NOT modify it"    bash -c "sudo -u clippy test -r $B/app/releases/v1/main.py && ! sudo -u clippy test -w $B/app/releases/v1/main.py"
 
