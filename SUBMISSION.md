@@ -144,7 +144,7 @@ and therefore could not reach the file.
     drwxrwsr-x 2 clippy devs 4096 Nov 30 22:02 /srv/clippy/logs
     -rw-rw-r-- 1 clippy devs 0 Nov 30 18:31 /srv/clippy/logs/test1
     -rw-r--r-- 1 clippy devs 0 Nov 30 22:02 /srv/clippy/logs/test2
-```
+    ```
 
 - The SGID (Set Group ID) bit on a directory ensures 
 that newly created files inherit the group of the parent directory 
