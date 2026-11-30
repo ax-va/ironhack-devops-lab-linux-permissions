@@ -25,70 +25,70 @@ $ sudo find /srv/clippy -perm /6000
 $ ls -l /srv/clippy/backups/dump
 ```
 
-1. /srv/clippy
+1. `/srv/clippy`
 
-Owner/Group/Permissions: intern:intern 755 (rwxr-xr-x).
+    Owner/Group/Permissions: intern:intern 755 (rwxr-xr-x).
 
-The owner is wrong.
+    The owner is wrong.
 
-The intern can create, remove, and rename in the application directory structure.
+    The intern can create, remove, and rename in the application directory structure.
 
-2. /srv/clippy/config/app.env
+2. `/srv/clippy/config/app.env`
 
-Owner/Group/Permissions: intern:intern with 666 (rw-rw-rw-) instead of root:clippy with 640 (rw-r-----).
+    Owner/Group/Permissions: intern:intern with 666 (rw-rw-rw-) instead of root:clippy with 640 (rw-r-----).
 
-Any local user can read credentials and modify the configuration.
+    Any local user can read credentials and modify the configuration.
 
-3. /srv/clippy/keys/deploy_key
+3. `/srv/clippy/keys/deploy_key`
 
-Owner/Group/Permissions: intern:intern 644 (rw-r--r--).
+    Owner/Group/Permissions: intern:intern 644 (rw-r--r--).
 
-Unauthorized users can read the private key.
+    Unauthorized users can read the private key.
 
-4. /srv/clippy/scripts/deploy.sh
+4. `/srv/clippy/scripts/deploy.sh`
 
-Owner/Group/Permissions: intern:intern 644 (rw-r--r--).
+    Owner/Group/Permissions: intern:intern 644 (rw-r--r--).
 
-The intern can modify the deployment script, and developers cannot execute it directly.
+    The intern can modify the deployment script, and developers cannot execute it directly.
 
-5. /srv/clippy/app/releases
+5. `/srv/clippy/app/releases`
 
-Owner/Group/Permissions: intern:intern 700 (rwx------).
+    Owner/Group/Permissions: intern:intern 700 (rwx------).
 
-Developers cannot traverse the directory to access the release.
+    Developers cannot traverse the directory to access the release.
 
-6. /srv/clippy/app/releases/v1/main.py
+6. `/srv/clippy/app/releases/v1/main.py`
 
-Owner/Group/Permissions: intern:intern 666 (rw-rw-rw-).
+    Owner/Group/Permissions: intern:intern 666 (rw-rw-rw-).
 
-Users who can reach the file can modify the application code.
+    Users who can reach the file can modify the application code.
 
-7. /srv/clippy/logs
+7. `/srv/clippy/logs`
 
-Owner/Group/Permissions: root:root 777.
+    Owner/Group/Permissions: root:root 777.
 
-Any local user can create, delete or replace log entries in the directory.
+    Any local user can create, delete or replace log entries in the directory.
 
-8. /srv/clippy/data
+8. `/srv/clippy/data`
 
-Owner/Group/Permissions: root:root 755 (rwxr-xr-x).
+    Owner/Group/Permissions: root:root 755 (rwxr-xr-x).
 
-The application user cannot write to its own data directory, while other users can access the directory.
+    The application user cannot write to its own data directory, while other users can access the directory.
 
-9. /srv/clippy/deploy-error.log
+9. `/srv/clippy/deploy-error.log`
 
-Owner/Group/Permissions: intern:intern 644 (rw-r--r--).
+    Owner/Group/Permissions: intern:intern 644 (rw-r--r--).
 
-The intern can modify the error log, and other users can read it.
+    The intern can modify the error log, and other users can read it.
 
-10. /srv/clippy/backups/dump
+10. `/srv/clippy/backups/dump`
 
-Owner/Group/Permissions: root:root 4755 (rwsr-xr-x)
+    Owner/Group/Permissions: root:root 4755 (rwsr-xr-x)
 
-The SUID bit is unnecessarily set on a root-owned binary. 
-Any local user with access to the binary can execute it with the effective UID of root.
+    The SUID bit is unnecessarily set on a root-owned binary. 
+    Any local user with access to the binary can execute it with the effective UID of root.
 
-This creates a potential privilege escalation risk if the binary contains a vulnerability.
+    This creates a potential privilege escalation risk if the binary contains a vulnerability.
 
 ### Q2. `deploy` got `Permission denied` even though the script's own permissions looked fine. Which tool showed you the real cause, and what was it? Paste the output that proves it.
 
