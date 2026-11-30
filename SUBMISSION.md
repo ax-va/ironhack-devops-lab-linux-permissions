@@ -109,41 +109,41 @@ drwx------ intern intern releases
 
 The parent directory "releases" was owned by intern:intern and had permissions 700.
 
-The "deploy" user did not have execute (traversal) permission on this directory 
+The `deploy` user did not have execute (traversal) permission on this directory 
 and therefore could not reach the file.
 
 ### Q3. Explain the SGID bit on a directory in your own words. What happened to a file created in `logs/` before and after you set it?
 
 **Your answer:**
 
-Before:
-```
-$ ls -ld /srv/clippy/logs
-drwxrwxrwx 2 root root 4096 Nov 30 16:52 /srv/clippy/logs
-$ sudo -u clippy touch /srv/clippy/logs/test1
-[sudo: authenticate] Password:
-$ ls -l /srv/clippy/logs/test1
--rw-r--r-- 1 clippy clippy 0 Nov 30 18:31 /srv/clippy/logs/test1       
-```
+- Before:
+    ```
+    $ ls -ld /srv/clippy/logs
+    drwxrwxrwx 2 root root 4096 Nov 30 16:52 /srv/clippy/logs
+    $ sudo -u clippy touch /srv/clippy/logs/test1
+    [sudo: authenticate] Password:
+    $ ls -l /srv/clippy/logs/test1
+    -rw-r--r-- 1 clippy clippy 0 Nov 30 18:31 /srv/clippy/logs/test1       
+    ```
 
-Execting the chunk from fix.sh:
-```
-chown -R clippy:devs "$B/logs"  # Set ownership recursively
-chmod 2775 "$B/logs"  # Enable SGID and group write access.
-# Find all regular files:
-# find /srv/clippy/logs -type f
-# Substitute the found files and process by batches:
-find "$B/logs" -type f -exec chmod 664 {} +  # Set permissions on files only.
-```
+- Executing the following chunk from `fix.sh`:
+    ```
+    chown -R clippy:devs "$B/logs"  # Set ownership recursively
+    chmod 2775 "$B/logs"  # Enable SGID and group write access.
+    # Find all regular files:
+    # find /srv/clippy/logs -type f
+    # Substitute the found files and process by batches:
+    find "$B/logs" -type f -exec chmod 664 {} +  # Set permissions on files only.
+    ```
 
-After:
-```
-$ sudo -u clippy touch /srv/clippy/logs/test2
-ls -ld /srv/clippy/logs
-ls -l /srv/clippy/logs/test1 /srv/clippy/logs/test2
-drwxrwsr-x 2 clippy devs 4096 Nov 30 22:02 /srv/clippy/logs
--rw-rw-r-- 1 clippy devs 0 Nov 30 18:31 /srv/clippy/logs/test1
--rw-r--r-- 1 clippy devs 0 Nov 30 22:02 /srv/clippy/logs/test2
+- After:
+    ```
+    $ sudo -u clippy touch /srv/clippy/logs/test2
+    ls -ld /srv/clippy/logs
+    ls -l /srv/clippy/logs/test1 /srv/clippy/logs/test2
+    drwxrwsr-x 2 clippy devs 4096 Nov 30 22:02 /srv/clippy/logs
+    -rw-rw-r-- 1 clippy devs 0 Nov 30 18:31 /srv/clippy/logs/test1
+    -rw-r--r-- 1 clippy devs 0 Nov 30 22:02 /srv/clippy/logs/test2
 ```
 
 - The SGID (Set Group ID) bit on a directory ensures 
